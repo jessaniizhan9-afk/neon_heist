@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d20">
+<title>NEON HEIST — The Big Score</title>
+<style>
+:root{--bg:#0b0914;--panel:#151225;--panel2:#1d1930;--line:#393150;--text:#f5f1ff;--muted:#a9a1be;--violet:#b78cff;--cyan:#68dcff;--gold:#ffd36e;--green:#baf47d;--red:#ff7b88}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#342052 0,#171128 36%,var(--bg) 75%);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}button,input{font:inherit}button{border:0;cursor:pointer;font-weight:850;letter-spacing:.3px;transition:transform .14s,filter .14s,background .14s}button:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}button:disabled{opacity:.38;cursor:not-allowed}.wrap{max-width:1240px;margin:auto;padding:20px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:1000;font-size:clamp(25px,4vw,43px);letter-spacing:2px;line-height:1}.brand .neon{color:var(--violet);text-shadow:0 0 22px #a96eff80}.tagline{font-size:10px;letter-spacing:2.5px;color:#c5b9df;margin-top:6px;font-weight:900}.statuspill{background:#1b1730;border:1px solid #55447a;border-radius:99px;color:var(--green);padding:8px 12px;font-size:10px;font-weight:900;letter-spacing:1px}.hero{margin-top:17px;border:1px solid #4b3d68;border-radius:20px;overflow:hidden;background:linear-gradient(110deg,#171326ed,#25183ac9),radial-gradient(circle at 80% 25%,#9d5aff60,transparent 36%);position:relative;padding:clamp(20px,4vw,38px);min-height:218px}.hero:after{content:"";position:absolute;right:8%;top:-70px;width:300px;height:300px;border:1px solid #a66aff40;border-radius:50%;box-shadow:0 0 0 30px #a66aff0d,0 0 0 75px #a66aff08}.eyebrow{color:var(--cyan);font-size:10px;font-weight:1000;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,56px);line-height:.98;margin:10px 0 12px;max-width:650px;letter-spacing:-1.5px}.hero h1 span{color:var(--violet)}.hero p{max-width:590px;color:#c8bfdc;margin:0}.hero-art{position:absolute;right:8%;bottom:8px;font-size:clamp(70px,12vw,130px);filter:drop-shadow(0 0 24px #b782ff90);opacity:.9}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.nav button{background:#171426;border:1px solid var(--line);color:#c9c2dc;border-radius:10px;padding:10px 14px;font-size:11px}.nav button.active{background:#30224a;color:#fff;border-color:#946bcb;box-shadow:0 0 18px #9d64ef25}.panel{background:linear-gradient(145deg,#19162a,#11101d);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 12px 34px #0003}.panel h2{font-size:14px;letter-spacing:1px;margin:0 0 12px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted);line-height:1.5}.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.75fr);gap:14px}.stack{display:grid;gap:14px;align-content:start}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.stat{background:#100e1b;border:1px solid #37304b;border-radius:13px;padding:11px}.stat small{display:block;font-size:9px;letter-spacing:1.2px;color:var(--muted);font-weight:900}.stat strong{display:block;font-size:23px;margin-top:3px}.meter{height:9px;background:#29243a;border-radius:99px;overflow:hidden;margin-top:8px}.meter i{height:100%;display:block;background:linear-gradient(90deg,#ff758f,#ffd36e,#b9f47b);border-radius:99px;transition:width .3s}.teamgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.teamcard{background:#11101d;border:1px solid #39324d;border-radius:14px;padding:13px;text-align:left;color:var(--text);min-height:145px}.teamcard.selected{border-color:var(--violet);box-shadow:0 0 0 1px #a77aff,0 0 23px #a77aff25;background:#241b38}.teamhead{display:flex;align-items:center;gap:10px}.teamicon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:25px;background:var(--team-bg);border:1px solid var(--team-color)}.teamname{font-weight:1000;font-size:14px}.teamdesc{font-size:10px;color:var(--muted);margin-top:2px}.ability{font-size:10px;color:var(--team-color);font-weight:900;margin-top:12px}.badge{display:inline-flex;padding:4px 7px;border-radius:99px;font-size:9px;font-weight:950;letter-spacing:.7px;background:#2b2540;color:#e4d9ff}.badge.green{background:#183321;color:#c5f49b}.badge.gold{background:#3a2c16;color:#ffe19a}.btn{background:linear-gradient(135deg,#b788ff,#8657d4);color:#130d20;padding:12px 15px;border-radius:11px}.btn.secondary{background:#29243b;color:#f4efff;border:1px solid #514768}.btn.cyan{background:linear-gradient(135deg,#83e8ff,#50b3dc);color:#09131a}.btn.green{background:linear-gradient(135deg,#d0ff91,#87d84e);color:#15200d}.btn.danger{background:#572632;color:#ffe7ec;border:1px solid #8d4758}.btn.small{padding:8px 10px;font-size:10px}.btn.ghost{background:transparent;color:#c8c0d9;border:1px solid #4b435e}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}.missiongrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mission{background:linear-gradient(145deg,#211a35,#12101d);border:1px solid #403656;border-radius:13px;padding:14px}.mission .symbol{font-size:29px}.mission h3{font-size:13px;margin:8px 0 4px}.mission p{font-size:10px;color:var(--muted);min-height:42px}.mission .reward{font-size:17px;font-weight:1000;color:var(--gold)}.choicegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.choice{background:#221b36;border:1px solid #55436f;border-radius:12px;color:#fff;padding:14px 8px;font-size:23px;min-height:62px}.choice:disabled{opacity:.28}.sequence{display:flex;gap:8px}.slot{flex:1;min-width:0;background:#100e1c;border:1px dashed #655482;border-radius:11px;min-height:64px;display:grid;place-items:center;font-size:26px}.feed{height:180px;overflow:auto;background:#0c0a15;border:1px solid #342d46;border-radius:11px;padding:9px}.feedline{font-size:10px;color:#c8c0d5;padding:7px 3px;border-bottom:1px solid #29233a}.shoprow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #342d46}.shoprow:last-child{border:0}.shoprow .detail{flex:1;min-width:0}.shoprow b{font-size:12px}.shoprow small{display:block;color:var(--muted);font-size:10px}.input{background:#0c0a15;color:#fff;border:1px solid #53476b;border-radius:9px;padding:10px;width:100%;outline:none}.input:focus{border-color:var(--violet)}label{font-size:10px;letter-spacing:.8px;font-weight:900;color:#b9b0cc;display:block;margin-bottom:5px}.formgrid{display:grid;grid-template-columns:1fr 110px;gap:8px}.notice{background:#201a32;border:1px solid #51406c;border-radius:12px;padding:12px;color:#d7cde9;font-size:11px;line-height:1.5}.hide{display:none!important}.leaderrow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #342d46}.leaderrow:last-child{border:0}.prizeEditor{display:grid;grid-template-columns:1fr 95px 36px;gap:7px;margin:7px 0}.prizeEditor input{min-width:0}.modalback{position:fixed;inset:0;background:#05030bdb;display:grid;place-items:center;padding:14px;z-index:20}.modal{width:min(550px,100%);max-height:90vh;overflow:auto;background:#191429;border:1px solid #6e588f;border-radius:18px;padding:20px;box-shadow:0 24px 90px #000b}.modal h2{margin:0 0 10px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e8d8ff;color:#1a1127;padding:10px 16px;border-radius:10px;font-size:12px;font-weight:900;box-shadow:0 8px 30px #0008;z-index:40;display:none}.footer{text-align:center;color:#8d859f;font-size:10px;margin:20px 0 0}@media(max-width:850px){.layout{grid-template-columns:1fr}.hero-art{right:4%;opacity:.35}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.wrap{padding:12px 10px 32px}.teamgrid{grid-template-columns:1fr}.missiongrid{grid-template-columns:1fr}.choicegrid{grid-template-columns:repeat(4,1fr)}.hero{min-height:190px}.hero-art{right:2%;bottom:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div><div class="brand">NEON <span class="neon">HEIST</span></div><div class="tagline">THE BIG SCORE · CREW ARCADE</div></div>
+ <div class="statuspill">● FICTIONAL ARCADE ADVENTURE</div>
+</header>
+<section class="hero">
+ <div class="eyebrow">CHOOSE YOUR CREW. SOLVE THE VAULTS. OWN THE NIGHT.</div>
+ <h1>MAKE YOUR <span>LEGEND.</span></h1>
+ <p>Pick a crew, take on fantasy vault puzzles, collect imaginary loot and compete for the top spot in the neon city.</p>
+ <div class="hero-art" aria-hidden="true">💎</div>
+</section>
+<nav class="nav" id="nav">
+ <button class="active" data-tab="heist">⚡ PLAY</button>
+ <button data-tab="crew">🦊 CREWS</button>
+ <button data-tab="rewards">🎁 REWARDS</button>
+ <button data-tab="rankings">🏆 RANKINGS</button>
+ <button data-tab="rules">📘 HOW TO PLAY</button>
+</nav>
+<div class="stats" id="stats">
+ <div class="stat"><small>CREW CASH</small><strong id="cashStat">$1,000</strong></div>
+ <div class="stat"><small>GRID ENERGY</small><strong id="energyStat">24 / 24</strong><div class="meter"><i id="energyBar" style="width:100%"></i></div></div>
+ <div class="stat"><small>CITY CONDITION</small><strong id="conditionStat">100%</strong><div class="meter"><i id="conditionBar" style="width:100%"></i></div></div>
+ <div class="stat"><small>ROUND / HEISTS</small><strong id="roundStat">1 / 5</strong></div>
+</div>
+
+<main>
+<section id="tab-heist">
+ <div class="layout">
+  <div class="stack">
+   <section class="panel" id="crewPickPanel">
+    <div class="row between"><h2>🧩 PICK YOUR CREW</h2><span class="badge">4 CREWS</span></div>
+    <p class="tiny">Each crew has a different play style and a special ability. Your choice changes your game bonuses.</p>
+    <div class="teamgrid" id="crewCards"></div>
+    <div class="row between" style="margin-top:13px">
+     <div style="flex:1;min-width:180px"><label for="crewName">YOUR CREW NAME</label><input class="input" id="crewName" maxlength="24" value="THE NIGHT OWLS"></div>
+     <button class="btn" id="startBtn">START THE RUN →</button>
+    </div>
+   </section>
+
+   <section class="panel hide" id="gamePanel">
+    <div class="row between"><div><div class="eyebrow" id="roundEyebrow">ROUND 1 · CITY CIRCUIT</div><h2 id="stageTitle" style="font-size:19px;margin:4px 0">Your turn</h2></div><span class="badge" id="turnBadge">YOUR CREW</span></div>
+    <p class="tiny" id="stageText">Choose how much shared Grid Energy to use for this run.</p>
+    <div id="energyChoices">
+     <h2>⚡ CHOOSE YOUR ENERGY DRAW</h2>
+     <div class="choicegrid">
+      <button class="choice" data-draw="1">1<small style="display:block;font-size:9px">LOW</small></button>
+      <button class="choice" data-draw="2">2<small style="display:block;font-size:9px">STEADY</small></button>
+      <button class="choice" data-draw="3">3<small style="display:block;font-size:9px">HIGH</small></button>
+      <button class="choice" data-draw="4">4<small style="display:block;font-size:9px">MAX</small></button>
+     </div>
+     <div class="notice" style="margin-top:10px">The city has one shared power grid. Drawing more energy boosts your possible reward now, but drains the supply and damages city condition for every crew taking a turn after you.</div>
+    </div>
+    <div id="missionChoices" class="hide">
+     <h2>🗺️ CHOOSE A FANTASY VAULT</h2>
+     <div class="missiongrid" id="missions"></div>
+    </div>
+    <div id="puzzlePanel" class="hide">
+     <div class="row between"><h2>🔮 THE SIGIL PUZZLE</h2><span class="badge" id="puzzleCounter">0 / 3</span></div>
+     <div class="notice" id="clueBox">Read the clue and choose the three symbols in the correct order.</div>
+     <div class="sequence" id="sequenceSlots" style="margin:12px 0"></div>
+     <h2>CHOOSE SYMBOLS</h2>
+     <div class="choicegrid" id="symbolChoices"></div>
+     <div class="row between" style="margin-top:10px"><span class="tiny" id="mistakeText">Mistakes: 0</span><button class="btn ghost small" id="undoBtn">UNDO LAST</button></div>
+    </div>
+    <div id="resultPanel" class="hide">
+     <div style="text-align:center;padding:16px">
+      <div style="font-size:55px" id="resultIcon">💎</div>
+      <div class="eyebrow">MISSION REPORT</div>
+      <h2 id="resultTitle" style="font-size:23px;margin:8px 0">VAULT SOLVED!</h2>
+      <div style="font-size:32px;color:var(--gold);font-weight:1000" id="resultCash">+$0</div>
+      <p class="tiny" id="resultDesc"></p>
+     </div>
+     <button class="btn green" id="continueBtn" style="width:100%">CONTINUE →</button>
+    </div>
+    <div id="roundEndPanel" class="hide">
+     <div class="notice"><b>Round complete.</b> See how much energy remains after all four crews have taken their turns. Every crew's decisions affect the next round.</div>
+     <div id="roundSummary" style="margin:12px 0"></div>
+     <div class="row"><button class="btn green" id="nextRoundBtn">RECOVER CITY GRID →</button><button class="btn secondary" id="pactBtn">🤝 PROPOSE GRID PACT</button></div>
+    </div>
+   </section>
+   <section class="panel" id="activityPanel">
+    <div class="row between"><h2>📡 CITY FEED</h2><span class="badge">LIVE LOG</span></div>
+    <div class="feed" id="feed"><div class="feedline">Welcome to Neon City. Choose your crew to begin.</div></div>
+   </section>
+  </div>
+
+  <aside class="stack">
+   <section class="panel">
+    <div class="row between"><h2>🌃 CITY GRID</h2><span class="badge" id="gridState">STABLE</span></div>
+    <div style="font-size:35px;text-align:center;margin:8px 0">⚡🏙️⚡</div>
+    <div class="row between"><span class="tiny">Shared energy left</span><b id="gridNumber">24 units</b></div>
+    <div class="meter"><i id="gridMeter" style="width:100%"></i></div>
+    <div class="row between" style="margin-top:10px"><span class="tiny">City condition</span><b id="cityNumber">100%</b></div>
+    <div class="meter"><i id="cityMeter" style="width:100%"></i></div>
+    <p class="tiny" id="gridMessage">All crews share this one city grid. Use it carefully.</p>
+   </section>
+   <section class="panel">
+    <div class="row between"><h2>🏆 CREW LEADERBOARD</h2><span class="badge">NET WORTH</span></div>
+    <div id="leaderboard"></div>
+   </section>
+   <section class="panel">
+    <div class="row between"><h2>🎒 YOUR COLLECTION</h2><span class="badge" id="collectionCount">0 ITEMS</span></div>
+    <div id="collection" class="tiny">You haven't collected any rewards yet.</div>
+   </section>
+  </aside>
+ </div>
+</section>
+
+<section id="tab-crew" class="hide">
+ <section class="panel"><div class="eyebrow">THE FOUR CITY CREWS</div><h2 style="font-size:22px;margin-top:5px">Every crew plays differently.</h2><p class="tiny">Choose a crew before starting a run. Special abilities are game bonuses only.</p><div class="teamgrid" id="crewDirectory"></div></section>
+</section>
+
+<section id="tab-rewards" class="hide">
+ <div class="layout">
+  <section class="panel"><div class="row between"><h2>🎁 REWARD SHOP</h2><span class="badge">EDITABLE</span></div><p class="tiny">Create your own imaginary prizes, set their prices, rename them, or remove them. Purchases use your crew's game cash.</p><div id="rewardList"></div></section>
+  <section class="panel"><h2>✏️ ADD A CUSTOM REWARD</h2><label for="prizeName">REWARD NAME</label><input class="input" id="prizeName" maxlength="30" placeholder="e.g. Neon Hoverboard"><label for="prizePrice" style="margin-top:10px">PRICE ($)</label><input class="input" id="prizePrice" type="number" min="0" max="999999" value="300"><button class="btn" id="addPrizeBtn" style="width:100%;margin-top:10px">＋ ADD TO SHOP</button><p class="tiny" style="margin-top:10px">Rewards are fictional game items, not real purchases.</p></section>
+ </div>
+</section>
+
+<section id="tab-rankings" class="hide">
+ <section class="panel"><div class="row between"><h2>🏆 CITY CREW RANKINGS</h2><span class="badge">LIVE SCORES</span></div><div id="fullRankings"></div></section>
+</section>
+
+<section id="tab-rules" class="hide">
+ <section class="panel"><h2>📘 HOW TO PLAY</h2><div class="stack">
+  <div><b>1. Choose your crew.</b><p class="tiny">Pick Night Owls, Neon Foxes, Diamond Crew or Pixel Phantoms. Each has its own bonus.</p></div>
+  <div><b>2. Draw from the shared city grid.</b><p class="tiny">Choose 1–4 energy units. More energy can improve your score, but every unit is removed from the supply and lowers city condition.</p></div>
+  <div><b>3. Solve a fantasy vault puzzle.</b><p class="tiny">Read the clue and select the three symbols in the right order. These are imaginary arcade puzzles, not real-world security instructions.</p></div>
+  <div><b>4. Watch the other crews.</b><p class="tiny">Three rival crews take their turns too. The order rotates each round, so you may find less shared energy when your turn arrives later.</p></div>
+  <div><b>5. Protect the city grid.</b><p class="tiny">Propose a Grid Pact. If all crews agree, everyone contributes to maintenance, energy use is limited and the grid recovers faster.</p></div>
+  <div><b>6. Win the city.</b><p class="tiny">Finish five rounds with the highest crew net worth. Buy and customize imaginary rewards in the shop.</p></div>
+ </div><div class="notice" style="margin-top:14px"><b>The Tragedy of the Commons:</b> Each crew can earn more by using more shared energy for itself. But if every crew takes too much, the common supply is depleted and city condition falls, reducing future opportunities for everybody. A shared Grid Pact is one way to manage the resource sustainably.</div></section>
+</section>
+</main>
+<p class="footer">NEON HEIST · ORIGINAL FICTIONAL ARCADE GAME · ALL CASH AND REWARDS ARE IMAGINARY</p>
+</div>
+<div class="modalback hide" id="modalBack"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const teams=[
+{id:"owls",name:"NIGHT OWLS",icon:"🦉",color:"#c19aff",bg:"#2a1d45",style:"Violet / stealthy",ability:"One puzzle mistake is forgiven on every mission.",desc:"Calm, clever and precise. They turn tricky clues into clean scores.",mistakeShield:true},
+{id:"foxes",name:"NEON FOXES",icon:"🦊",color:"#67dcff",bg:"#16384a",style:"Electric blue / clever",ability:"Get a free first-symbol hint on every puzzle.",desc:"Quick thinkers who always spot the first clue.",firstHint:true},
+{id:"diamonds",name:"DIAMOND CREW",icon:"💎",color:"#ffd36e",bg:"#473419",style:"Gold / ambitious",ability:"Earn 20% more game cash from every successful mission.",desc:"Big dreamers who know how to turn scores into stacks.",cashBoost:true},
+{id:"phantoms",name:"PIXEL PHANTOMS",icon:"👻",color:"#ff8cab",bg:"#4a2038",style:"Pink / combo specialists",ability:"A perfect puzzle streak earns an extra $180.",desc:"Arcade legends who love a flawless run.",perfectBonus:true}
+];
+const symbols=[{id:"moon",icon:"🌙",name:"Moon"},{id:"crown",icon:"👑",name:"Crown"},{id:"star",icon:"⭐",name:"Star"},{id:"gem",icon:"💎",name:"Gem"},{id:"flame",icon:"🔥",name:"Flame"},{id:"sun",icon:"☀️",name:"Sun"},{id:"planet",icon:"🪐",name:"Planet"},{id:"mask",icon:"🎭",name:"Mask"}];
+const missions=[
+{id:"gallery",name:"Gallery of Wonders",icon:"🖼️",difficulty:"EASY",base:390,risk:1,code:["moon","crown","star"],clue:"The moon rises first. The crown comes second. The star closes the show.",desc:"A mysterious art gallery filled with a fantasy symbol challenge."},
+{id:"skyline",name:"Skyline Arcade",icon:"🕹️",difficulty:"HARD",base:610,risk:2,code:["gem","flame","moon"],clue:"The gem glows before the flame. The moon appears after both.",desc:"A neon arcade with a three-symbol score puzzle."},
+{id:"cosmos",name:"Cosmos Vault",icon:"🌌",difficulty:"EXTREME",base:900,risk:4,code:["sun","planet","gem"],clue:"Day begins with the sun. A planet follows. A gem is last.",desc:"A far-future fantasy vault puzzle among the stars."}
+];
+const state={started:false,round:1,maxRounds:5,userTeam:"owls",crewName:"THE NIGHT OWLS",cash:1000,energy:24,maxEnergy:24,condition:100,fund:0,pact:false,pactPending:false,draw:0,mission:null,sequence:[],mistakes:0,stage:"pick",turnOrder:[],turnIndex:0,teams:[],log:[],prizes:[{id:1,name:"Diamond Crown",price:500},{id:2,name:"Neon Hoverboard",price:1200},{id:3,name:"Legendary Trophy",price:2000}],collection:[],roundScores:[],lastPayout:0};
+let toastTimer=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+Math.max(0,Math.round(n)).toLocaleString("en-CA");
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").style.display="none",2200)}
+function log(msg){state.log.unshift(msg);state.log=state.log.slice(0,14);$("feed").innerHTML=state.log.map(x=>'<div class="feedline">'+esc(x)+'</div>').join("")}
+function currentCrew(){return teams.find(t=>t.id===state.userTeam)}
+function rivalCrewData(){return teams.filter(t=>t.id!==state.userTeam)}
+function getTeamDef(id){return teams.find(t=>t.id===id)}
+function initTeams(){state.teams=teams.map((t,i)=>({...t,cash:1000,energyUsed:0,score:0,aiOrder:i,prizes:[]}))}
+function renderCrewCards(containerId,selectable){$(containerId).innerHTML=teams.map(t=>'<button class="teamcard '+(selectable&&state.userTeam===t.id?"selected":"")+'" style="--team-color:'+t.color+';--team-bg:'+t.bg+'" data-crew="'+t.id+'"><div class="teamhead"><span class="teamicon">'+t.icon+'</span><span><span class="teamname">'+t.name+'</span><span class="teamdesc">'+t.style+'</span></span></div><div class="ability">'+t.ability+'</div><div class="tiny" style="margin-top:7px">'+t.desc+'</div></button>').join("");}
+function renderAll(){
+ const cash=currentCrew()?.cash??state.cash;
+ $("cashStat").textContent=money(cash);
+ $("energyStat").textContent=state.energy+" / "+state.maxEnergy;
+ $("energyBar").style.width=(state.energy/state.maxEnergy*100)+"%";
+ $("conditionStat").textContent=Math.round(state.condition)+"%";
+ $("conditionBar").style.width=state.condition+"%";
+ $("roundStat").textContent=state.started?state.round+" / "+state.maxRounds:"1 / 5";
+ $("gridNumber").textContent=state.energy+" units";
+ $("gridMeter").style.width=(state.energy/state.maxEnergy*100)+"%";
+ $("cityNumber").textContent=Math.round(state.condition)+"%";
+ $("cityMeter").style.width=state.condition+"%";
+ $("gridState").textContent=state.energy<=4?"CRITICAL":state.energy<=10?"LOW":state.condition<50?"UNSTABLE":"STABLE";
+ $("gridMessage").textContent=state.energy<=4?"The shared grid is nearly empty. Later crews may get no energy.":state.condition<50?"The city grid is damaged. Everyone's future mission scores are lower.":"All crews share this one city grid. Use it carefully.";
+ $("collectionCount").textContent=state.collection.length+" ITEMS";
+ $("collection").innerHTML=state.collection.length?state.collection.map(p=>'<div class="leaderrow"><span>🎁 '+esc(p)+'</span><span class="badge green">OWNED</span></div>').join(""):"You haven't collected any rewards yet.";
+ renderLeaderboard();
+ renderRewards();
+ renderCrewCards("crewCards",true);
+ renderCrewCards("crewDirectory",true);
+}
+function renderLeaderboard(){
+ if(!state.teams.length){$("leaderboard").innerHTML='<div class="tiny">Choose a crew to see the standings.</div>';$("fullRankings").innerHTML="";return}
+ const sorted=[...state.teams].sort((a,b)=>b.cash-a.cash);
+ const rows=sorted.map((t,i)=>'<div class="leaderrow"><span>'+["🥇","🥈","🥉","4️⃣"][i]+' <b style="color:'+t.color+'">'+(t.id===state.userTeam?esc(state.crewName||t.name):t.name)+'</b>'+(t.id===state.userTeam?' <span class="badge green">YOU</span>':'')+'</span><b>'+money(t.cash)+'</b></div>').join("");
+ $("leaderboard").innerHTML=rows;$("fullRankings").innerHTML=rows;
+}
+function renderRewards(){
+ $("rewardList").innerHTML=state.prizes.length?state.prizes.map(p=>'<div class="shoprow"><div class="detail"><b>'+esc(p.name)+'</b><small>'+money(p.price)+' imaginary cash</small></div><button class="btn small" data-buy="'+p.id+'" '+(currentCrew()&&currentCrew().cash>=p.price&&state.started?"":"disabled")+'>BUY</button><button class="btn ghost small" data-edit="'+p.id+'">EDIT</button><button class="btn danger small" data-delete="'+p.id+'">×</button></div>').join(""):'<p class="tiny">Your shop is empty. Add a reward on the right.</p>';
+}
+function selectCrew(id){state.userTeam=id;const def=teams.find(t=>t.id===id);if(def)$("crewName").value=def.name;renderCrewCards("crewCards",true);renderCrewCards("crewDirectory",true);toast(def.name+" selected")}
+function startGame(){
+ state.crewName=$("crewName").value.trim()||currentCrew().name;
+ initTeams();state.started=true;state.round=1;state.energy=24;state.maxEnergy=24;state.condition=100;state.fund=0;state.pact=false;state.pactPending=false;state.stage="draw";state.sequence=[];state.mistakes=0;state.log=[];state.collection=[];state.roundScores=[];
+ $("crewPickPanel").classList.add("hide");$("gamePanel").classList.remove("hide");$("activityPanel").classList.remove("hide");
+ makeTurnOrder();log("🏙️ "+state.crewName+" enters Neon City. Four crews share 24 Grid Energy.");log("⚡ Every energy unit used gives an immediate boost but drains the shared grid and lowers city condition.");
+ presentTurn();renderAll();
+}
+function makeTurnOrder(){
+ // Rotate the order each round so the player's crew sometimes acts after rival crews.
+ const ids=[state.userTeam,...state.teams.filter(t=>t.id!==state.userTeam).map(t=>t.id)];
+ const shift=(state.round-1)%4;state.turnOrder=ids.slice(shift).concat(ids.slice(0,shift));state.turnIndex=0;
+}
+function presentTurn(){
+ while(state.turnIndex<state.turnOrder.length&&state.turnOrder[state.turnIndex]!==state.userTeam){
+  const id=state.turnOrder[state.turnIndex];runRivalTurn(id);state.turnIndex++;
+ }
+ if(state.turnIndex>=state.turnOrder.length){finishRound();return}
+ state.stage="draw";
+ $("roundEyebrow").textContent="ROUND "+state.round+" · CITY CIRCUIT";
+ $("stageTitle").textContent="Your crew's turn";
+ $("turnBadge").textContent="YOUR CREW";
+ $("stageText").textContent="Choose how much of the shared city grid to use. More energy boosts your reward now, but hurts the city for everyone.";
+ $("energyChoices").classList.remove("hide");$("missionChoices").classList.add("hide");$("puzzlePanel").classList.add("hide");$("resultPanel").classList.add("hide");$("roundEndPanel").classList.add("hide");
+ document.querySelectorAll("[data-draw]").forEach(b=>b.disabled=state.energy<=0|| (state.pact&&Number(b.dataset.draw)>2));
+ renderAll();
+}
+function drawEnergy(amount){
+ if(state.stage!=="draw")return;
+ if(state.pact&&amount>2){toast("The Grid Pact limits use to 2 energy.");return}
+ if(state.energy<=0){state.draw=0;state.condition=Math.max(0,state.condition-2);state.mission=null;state.stage="result";showResult(0,"NO GRID ENERGY","The shared city grid ran out before your crew could take a turn.", "⚡");return}
+ state.draw=Math.min(amount,state.energy);state.energy-=state.draw;state.condition=Math.max(0,state.condition-state.draw*4);
+ currentCrew().energyUsed+=state.draw;
+ log("⚡ "+state.crewName+" used "+state.draw+" shared Grid Energy. "+state.energy+" units remain.");
+ state.stage="mission";$("energyChoices").classList.add("hide");$("missionChoices").classList.remove("hide");
+ $("stageTitle").textContent="Choose your fantasy vault";$("stageText").textContent="Your energy draw: "+state.draw+" unit(s). Pick a challenge.";renderMissions();renderAll();
+}
+function renderMissions(){
+ $("missions").innerHTML=missions.map(m=>'<article class="mission"><div class="row between"><span class="symbol">'+m.icon+'</span><span class="badge '+(m.risk>=4?"gold":"")+'">'+m.difficulty+'</span></div><h3>'+m.name+'</h3><p>'+m.desc+'</p><div class="reward">'+money(m.base)+' base</div><button class="btn small" style="width:100%;margin-top:9px" data-mission="'+m.id+'">SELECT VAULT</button></article>').join("");
+}
+function chooseMission(id){
+ if(state.stage!=="mission")return;
+ const m=missions.find(x=>x.id===id);if(!m)return;state.mission=m;state.sequence=[];state.mistakes=0;state.stage="puzzle";
+ $("missionChoices").classList.add("hide");$("puzzlePanel").classList.remove("hide");$("stageTitle").textContent=m.name;$("stageText").textContent="Solve the imaginary symbol sequence to score your payout.";
+ let hint="";
+ if(currentCrew().firstHint){hint=" Your crew's special hint: the first symbol is "+symbols.find(s=>s.id===m.code[0]).icon+"."}
+ $("clueBox").textContent=m.clue+hint;
+ $("symbolChoices").innerHTML=symbols.map(s=>'<button class="choice" data-symbol="'+s.id+'" title="'+s.name+'">'+s.icon+'</button>').join("");
+ renderSequence();renderAll();
+}
+function renderSequence(){
+ $("sequenceSlots").innerHTML=[0,1,2].map(i=>'<div class="slot">'+(state.sequence[i]?symbols.find(s=>s.id===state.sequence[i]).icon:"❔")+'</div>').join("");
+ $("puzzleCounter").textContent=state.sequence.length+" / 3";
+ $("mistakeText").textContent="Mistakes: "+state.mistakes;
+ $("undoBtn").disabled=!state.sequence.length;
+}
+function chooseSymbol(id){
+ if(state.stage!=="puzzle"||state.sequence.length>=3)return;
+ const slot=state.sequence.length;state.sequence.push(id);
+ if(id!==state.mission.code[slot])state.mistakes++;
+ renderSequence();
+ if(state.sequence.length===3)setTimeout(scorePuzzle,350);
+}
+function undoSymbol(){
+ if(state.sequence.length===0||state.stage!=="puzzle")return;
+ const last=state.sequence.pop();if(last!==state.mission.code[state.sequence.length])state.mistakes=Math.max(0,state.mistakes-1);
+ renderSequence();
+}
+function scorePuzzle(){
+ if(state.stage!=="puzzle")return;
+ let errors=state.mistakes;
+ if(currentCrew().mistakeShield&&errors>0)errors--;
+ const perfect=errors===0;
+ let accuracy=errors===0?1:errors===1?.78:errors===2?.55:.35;
+ const conditionFactor=.35+state.condition/155;
+ let payout=Math.round((state.mission.base+state.draw*95)*accuracy*conditionFactor);
+ if(currentCrew().cashBoost)payout=Math.round(payout*1.2);
+ if(currentCrew().perfectBonus&&perfect)payout+=180;
+ state.cash=payout;currentCrew().cash+=payout;currentCrew().score+=payout;
+ state.lastPayout=payout;
+ log("💎 "+state.crewName+" solved "+state.mission.name+" and scored "+money(payout)+".");
+ showResult(payout,perfect?"PERFECT SCORE!":"MISSION COMPLETE",perfect?"Flawless symbol sequence. Big score!":"You completed the puzzle. A more accurate sequence earns a bigger reward.",perfect?"🌟":"💎");
+}
+function showResult(payout,title,description,icon){
+ state.stage="result";$("puzzlePanel").classList.add("hide");$("missionChoices").classList.add("hide");$("energyChoices").classList.add("hide");$("resultPanel").classList.remove("hide");
+ $("resultIcon").textContent=icon;$("resultTitle").textContent=title;$("resultCash").textContent="+"+money(payout);$("resultDesc").textContent=description+" City condition is now "+Math.round(state.condition)+"%.";
+ $("stageTitle").textContent="Mission report";$("stageText").textContent="Your score has been added to the crew account.";renderAll();
+}
+function continueAfterResult(){
+ if(state.stage!=="result")return;
+ $("resultPanel").classList.add("hide");state.turnIndex++;presentTurn();
+}
+function runRivalTurn(id){
+ const t=getTeamDef(id);if(!t)return;
+ let want={owls:2,foxes:3,diamonds:4,phantoms:3}[id]||2;
+ if(state.pact)want=Math.min(2,want);
+ let used=Math.min(want,state.energy);
+ state.energy-=used;state.condition=Math.max(0,state.condition-used*4);
+ t.energyUsed+=used;
+ if(used===0){log("⏭️ "+t.name+" found no shared energy left and missed its turn.");return}
+ const multiplier=(.48+state.condition/180);
+ let score=Math.round((220+used*105)*multiplier*(id==="diamonds"?1.1:1));
+ t.cash+=score;t.score+=score;
+ log("⚡ "+t.name+" used "+used+" shared energy and earned "+money(score)+". "+state.energy+" grid units left.");
+}
+function finishRound(){
+ state.stage="roundend";state.roundScores=state.teams.map(t=>({name:t.id===state.userTeam?state.crewName:t.name,cash:t.cash,energy:t.energyUsed}));
+ $("energyChoices").classList.add("hide");$("missionChoices").classList.add("hide");$("puzzlePanel").classList.add("hide");$("resultPanel").classList.add("hide");$("roundEndPanel").classList.remove("hide");
+ $("stageTitle").textContent="Round "+state.round+" complete";$("stageText").textContent="The city grid is shared by every crew. Check the standings and remaining energy.";
+ $("roundSummary").innerHTML=state.teams.slice().sort((a,b)=>b.cash-a.cash).map((t,i)=>'<div class="leaderrow"><span>'+["🥇","🥈","🥉","4️⃣"][i]+' '+(t.id===state.userTeam?esc(state.crewName):t.name)+'</span><b>'+money(t.cash)+'</b></div>').join("");
+ log("🏁 Round "+state.round+" complete. City grid: "+state.energy+"/"+state.maxEnergy+" units · Condition: "+Math.round(state.condition)+"%.");
+ $("nextRoundBtn").textContent=state.round>=5?"FINAL RESULTS":"RECOVER CITY GRID →";
+ renderAll();
+}
+function nextRound(){
+ if(state.stage!=="roundend")return;
+ if(state.round>=5){finishGame();return}
+ const recovery=state.pact?13:5;
+ const before=state.energy;state.energy=Math.min(state.maxEnergy,state.energy+recovery);
+ state.condition=Math.min(100,state.condition+(state.pact?24:8));
+ log("🌿 City recovery restored "+(state.energy-before)+" energy and raised condition to "+Math.round(state.condition)+"%.");
+ state.round++;state.pact=false;makeTurnOrder();presentTurn();
+}
+function finishGame(){
+ state.stage="finished";$("roundEndPanel").innerHTML='<div style="text-align:center;padding:15px"><div style="font-size:48px">🏆</div><h2>THE CITY HAS A CHAMPION!</h2><p class="tiny">Final crew standings:</p><div id="finalRanks"></div><button class="btn green" id="restartBtn" style="width:100%;margin-top:12px">PLAY ANOTHER SEASON</button></div>';
+ $("finalRanks").innerHTML=state.teams.slice().sort((a,b)=>b.cash-a.cash).map((t,i)=>'<div class="leaderrow"><span>'+["🥇","🥈","🥉","4️⃣"][i]+' '+(t.id===state.userTeam?esc(state.crewName):t.name)+'</span><b>'+money(t.cash)+'</b></div>').join("");
+ $("restartBtn").addEventListener("click",resetGame);
+ $("stageTitle").textContent="Season complete";$("stageText").textContent="You completed five rounds in Neon City.";renderAll();
+}
+function proposePact(){
+ if(!state.started||state.stage!=="roundend"){toast("Propose the Grid Pact at the end of a round.");return}
+ if(state.pact){toast("The Grid Pact is already active for the next round.");return}
+ const user=currentCrew();if(user.cash<100){toast("Your crew needs $100 to propose a Grid Pact.");return}
+ const body='<h2>🤝 CITY GRID PACT</h2><p class="tiny">All four crews will contribute $100 to the maintenance fund. In return, every crew agrees to use no more than 2 energy units per turn next round. The city grid will recover faster.</p><div class="notice">This costs your crew $100 and $100 from each rival crew. The agreement passes only if every crew can afford it.</div><div class="row between" style="margin-top:12px"><button class="btn ghost" id="cancelPact">CANCEL</button><button class="btn green" id="confirmPact">SIGN THE PACT</button></div>';
+ openModal(body);
+ $("cancelPact").onclick=closeModal;
+ $("confirmPact").onclick=()=>{
+  if(state.teams.some(t=>t.cash<100)){closeModal();toast("Pact failed: one or more crews cannot afford $100.");return}
+  state.teams.forEach(t=>t.cash-=100);state.fund+=400;state.pact=true;
+  log("🤝 All four crews signed the City Grid Pact and contributed $100 each. Next round is capped at 2 energy per crew.");
+  closeModal();toast("Grid Pact signed!");renderAll();
+ };
+}
+function openModal(content){$("modal").innerHTML=content;$("modalBack").classList.remove("hide")}
+function closeModal(){$("modalBack").classList.add("hide")}
+function buyReward(id){
+ const p=state.prizes.find(x=>x.id===id);if(!p||!state.started)return;
+ const t=currentCrew();if(t.cash<p.price){toast("Not enough crew cash.");return}
+ t.cash-=p.price;t.prizes.push(p.name);state.collection.push(p.name);log("🎁 "+state.crewName+" bought "+p.name+" for "+money(p.price)+".");toast("Reward purchased!");renderAll();
+}
+function addPrize(){
+ const name=$("prizeName").value.trim(),price=Number($("prizePrice").value);
+ if(!name||$("prizePrice").value===""||!Number.isFinite(price)||price<0){toast("Enter a prize name and a valid price.");return}
+ state.prizes.push({id:Date.now(),name,price:Math.round(price)});
+ $("prizeName").value="";$("prizePrice").value="300";renderRewards();toast("Prize added!");
+}
+function editPrize(id){
+ const p=state.prizes.find(x=>x.id===id);if(!p)return;
+ openModal('<h2>EDIT REWARD</h2><label>PRIZE NAME</label><input class="input" id="editName" maxlength="30" value="'+esc(p.name)+'"><label style="margin-top:10px">PRICE</label><input class="input" id="editPrice" type="number" min="0" value="'+p.price+'"><div class="row between" style="margin-top:13px"><button class="btn ghost" id="editCancel">CANCEL</button><button class="btn" id="editSave">SAVE</button></div>');
+ $("editCancel").onclick=closeModal;
+ $("editSave").onclick=()=>{const name=$("editName").value.trim(),price=Number($("editPrice").value);if(!name||$("editPrice").value===""||!Number.isFinite(price)||price<0){toast("Enter a valid name and price.");return}p.name=name;p.price=Math.round(price);closeModal();renderRewards();toast("Reward updated!")};
+}
+function deletePrize(id){state.prizes=state.prizes.filter(p=>p.id!==id);renderRewards();toast("Reward removed from shop.")}
+function resetGame(){
+ state.started=false;state.round=1;state.energy=24;state.condition=100;state.fund=0;state.pact=false;state.cash=1000;state.collection=[];state.stage="pick";state.teams=[];state.log=[];
+ $("crewPickPanel").classList.remove("hide");$("gamePanel").classList.add("hide");$("activityPanel").classList.remove("hide");$("feed").innerHTML='<div class="feedline">Welcome back to Neon City. Choose your crew.</div>';
+ renderAll();showTab("heist");
+}
+function showTab(tab){
+ document.querySelectorAll("main>section").forEach(s=>s.classList.add("hide"));
+ $("tab-"+tab).classList.remove("hide");
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ if(tab==="rewards")renderRewards();
+}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab)});
+document.addEventListener("click",e=>{
+ const crew=e.target.closest("[data-crew]");if(crew){selectCrew(crew.dataset.crew);return}
+ const draw=e.target.closest("[data-draw]");if(draw){drawEnergy(Number(draw.dataset.draw));return}
+ const mission=e.target.closest("[data-mission]");if(mission){chooseMission(mission.dataset.mission);return}
+ const symbol=e.target.closest("[data-symbol]");if(symbol){chooseSymbol(symbol.dataset.symbol);return}
+ const buy=e.target.closest("[data-buy]");if(buy){buyReward(Number(buy.dataset.buy));return}
+ const edit=e.target.closest("[data-edit]");if(edit){editPrize(Number(edit.dataset.edit));return}
+ const del=e.target.closest("[data-delete]");if(del){deletePrize(Number(del.dataset.delete));return}
+});
+$("startBtn").addEventListener("click",startGame);
+$("continueBtn").addEventListener("click",continueAfterResult);
+$("undoBtn").addEventListener("click",undoSymbol);
+$("nextRoundBtn").addEventListener("click",nextRound);
+$("pactBtn").addEventListener("click",proposePact);
+$("addPrizeBtn").addEventListener("click",addPrize);
+$("crewName").addEventListener("change",()=>{state.crewName=$("crewName").value.trim()||currentCrew().name;renderAll()});
+renderAll();
+</script>
+</body>
+</html>
